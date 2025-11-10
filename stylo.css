@@ -1,0 +1,107 @@
+body {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  background-color:lightgray;
+}
+
+
+.contenedor-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  width: 100%;
+}
+
+.cabecera-izda {
+  flex: 3;
+  border: none;
+  font-size: 1.5em;
+  line-height: 1.2;
+  margin: 0;
+  text-align: center;
+}
+
+.cabecera-izda p {
+  font-size: 1.2em;
+  line-height: 1.4;
+  margin: 0;
+
+}
+
+.cabecera-dcha {
+  flex: 1;
+  text-align: center;
+  border: none;
+  /*display: flex;
+  justify-content: end;
+  align-items: center;*/
+}
+
+
+.cabecera-dcha img {
+  max-width: 180px;
+  height: auto;
+  border-radius: 40%;
+}
+
+.nombre {
+  font-size: 2.5em;
+  margin: 0 0 10px 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ========================================================================= */
+/* MEDIA QUERY: Estilos específicos para pantallas pequeñas (móviles)         */
+/* ========================================================================= */
+
+@media (max-width: 600px) {
+
+    /* Ajuste para el cuerpo de la página */
+    body {
+        /* Reduce el padding lateral para usar mejor el espacio en móviles */
+        padding: 15px 15px; 
+    }
+
+    /* 1. El contenedor principal (CLAVE) */
+    .contenedor-cabecera {
+        /* Cambia la dirección de la fila a columna para apilar los fieldsets */
+        flex-direction: column; 
+        /* Centra el nuevo bloque apilado */
+        align-items: center; 
+        padding: 15px 0; /* Reduce el padding vertical */
+    }
+    
+    /* 2. El contenedor de la izquierda (Texto) */
+    .cabecera-izda {
+        /* Ocupa todo el ancho en la nueva columna */
+        width: 100%; 
+        /* Añade espacio debajo del texto para separarlo de la foto */
+        margin-bottom: 20px; 
+        /* Aseguramos el centrado */
+        text-align: center;
+        /* Reducimos un poco el tamaño de fuente general */
+        font-size: 1.2em; 
+        flex: unset; /* Quita la limitación de flex: 3 */
+    }
+
+    .nombre {
+        /* Reducimos el tamaño del nombre para que quepa en una línea en el móvil */
+        font-size: 1.8em; 
+    }
+
+    /* 3. El contenedor de la derecha (Foto) */
+    .cabecera-dcha {
+        /* Ocupa todo el ancho en la nueva columna */
+        width: 100%; 
+        /* Centra la foto en el ancho */
+        text-align: center;
+        flex: unset; /* Quita la limitación de flex: 1 */
+    }
+
+    .cabecera-dcha img {
+        /* Reducimos aún más el tamaño de la foto para móviles */
+        max-width: 120px;
+    }
+}
